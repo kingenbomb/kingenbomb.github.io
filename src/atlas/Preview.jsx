@@ -6,6 +6,9 @@ import {
 } from 'lucide-react';
 import { categories } from './taxonomy.js';
 import { guideById } from './glossary.js';
+import { suitePreview } from './SuitePreview.jsx';
+import { BlockPreview, hasBlockPreview } from './BlockPreview.jsx';
+import GridPreview from './GridPreview.jsx';
 import './preview.css';
 
 function Wave({ active }) {
@@ -101,7 +104,10 @@ function Artwork({ kind, active, interactive }) {
     case 'radio': return <div className="ax-checks">{['标准','高性能'].map((v,i) =>
       <Pick key={v} {...press(i)} className={selected === i ? 'chosen' : ''}><i>{selected === i && <Check/>}</i>{v}</Pick>)}</div>;
     case 'tree': return <div className="ax-command"><div><ChevronDown/><Folder/>设计资源</div><div><Folder/>图标</div><div><File/>配色方案</div></div>;
-    case 'drawer': case 'modal': return <div className="ax-command"><div><Settings/>显示设置<X/></div><div>外观<span>浅色</span></div><div>字号<span>标准</span></div></div>;
+    case 'drawer': return <div className="ax-drawer-sample">
+      <div><b>筛选项目</b><X/></div><span>负责人</span><div>全部成员<ChevronDown/></div><strong>应用筛选</strong>
+    </div>;
+    case 'modal': return <div className="ax-command"><div><Settings/>显示设置<X/></div><div>外观<span>浅色</span></div><div>字号<span>标准</span></div></div>;
     case 'badge': return <div className="ax-badge"><Bell/><b>3</b></div>;
     default: return null;
   }
@@ -123,6 +129,14 @@ function Poster({ entry, active, interactive }) {
     {active && entry.webm && <video src={entry.webm} muted loop playsInline autoPlay onPlaying={() => setPlaying(true)}
       onError={() => setPlaying(false)} style={{ opacity: playing ? 1 : 0 }} />}
   </>;
+  if (entry.source === 'suite') {
+    const preview = suitePreview(entry.id.slice(6));
+    if (preview) return preview;
+  }
+  if (entry.id === 'bits:shape-grid') return <GridPreview />;
+  if (entry.id.startsWith('block:') && hasBlockPreview(entry.id.slice(6))) {
+    return <BlockPreview slug={entry.id.slice(6)} />;
+  }
   const Icon = categoryIcons[entry.category];
   return <div className={'ax-art ax-fallback ax-fallback-' + entry.category}>
     <Icon/><b>{entry.name || entry.title}</b><span>{entry.source === 'mine' && entry.url ? new URL(entry.url).hostname : categories[entry.category]}</span>

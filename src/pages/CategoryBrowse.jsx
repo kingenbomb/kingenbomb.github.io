@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { categories } from '../registry';
 import previews from '../data/free-previews.json';
+import GridPreview from '../atlas/GridPreview.jsx';
 import '../css/category-browse.css';
 
 /** Copy taken from reactbits.dev's own category SEO table (vendor/src/utils/seo.js). */
@@ -83,7 +84,7 @@ function PreviewCard({ entry, category }) {
               aria-hidden="true"
             />
           </>
-        ) : (
+        ) : entry.slug === 'shape-grid' ? <GridPreview /> : (
           <div className="cat-media-placeholder">{entry.name}</div>
         )}
       </div>

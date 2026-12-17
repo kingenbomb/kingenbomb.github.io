@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import detail from '../data/pro-detail.json';
+import { BlockPreview, hasBlockPreview } from '../../atlas/BlockPreview.jsx';
 import { Breadcrumb, MetaPill, MissingPage, NewBadge, PrevNext } from '../ui.jsx';
 
 const SECTIONS = {
@@ -22,7 +23,7 @@ function VariantCard({ variant, href }) {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-        ) : (
+        ) : hasBlockPreview(variant.slug) ? <BlockPreview slug={variant.slug} /> : (
           <div className="absolute inset-0 grid place-items-center text-xs text-muted-foreground">No capture</div>
         )}
         {variant.isNew ? <NewBadge className="absolute top-2 right-2" /> : null}
@@ -48,7 +49,7 @@ function VariantRow({ variant, href }) {
       <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-md border bg-background">
         {variant.img ? (
           <img src={variant.img} alt="" loading="lazy" className="h-full w-full object-cover" />
-        ) : null}
+        ) : hasBlockPreview(variant.slug) ? <BlockPreview slug={variant.slug} /> : null}
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

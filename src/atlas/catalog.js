@@ -5,6 +5,7 @@ import chinese from '../pro/data/search-zh.json';
 import { categories as suite } from '../rsuite/lib/registry';
 import names from './names.json';
 import { glossary } from './glossary.js';
+import { suiteTags, suiteTitles } from './suiteTags.js';
 import { categories, defaultScenes, splitWords } from './taxonomy.js';
 
 const effects = {
@@ -72,12 +73,14 @@ const suiteTypes = {
 };
 
 const suiteItems = suite.flatMap(group => group.pages.map(page => {
-  const guide = glossary.find(x => x.demo === 'suite:' + page.id);
+  // Flat Design also links to Card. Show the component's own card layout in the gallery.
+  const guide = glossary.find(x => x.demo === 'suite:' + page.id && x.art !== 'flat');
   const category = guide?.category || suiteTypes[group.id];
   return {
-    id: 'suite:' + page.id, source: 'suite', name: page.name, title: page.title || page.name, category,
-    description: page.description, tags: [group.title || group.name, ...(guide?.tags || []), '组件'],
-    keywords: page.demos.map(d => d.title), spots: guide?.spots || splitWords(page.id.startsWith('effects-') ? 'forms dashboard feedback' : defaultScenes[category]),
+    id: 'suite:' + page.id, source: 'suite', name: page.name, title: suiteTitles[page.id] || page.title || page.name, category, term: guide?.id,
+    description: page.description, tags: [...(guide?.tags || splitWords(suiteTags[page.id])), '组件'],
+    keywords: [group.title || group.name, ...page.demos.map(d => d.title)],
+    spots: guide?.spots || splitWords(page.id.startsWith('effects-') ? 'forms dashboard feedback' : defaultScenes[category]),
     to: '/rsuite/components/' + page.id,
   };
 }));

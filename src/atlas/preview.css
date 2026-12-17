@@ -92,7 +92,14 @@
 .ax-command > div { display:flex; gap:2cqw; align-items:center; border-radius:1cqw;padding:1.55cqw; }
 .ax-command > div:first-child { margin-bottom:1cqw;padding-bottom:2cqw; border-bottom:1px solid #e9eafa; }
 .ax-command > div:nth-child(2) { background:#eceefe; color:#5954d9; }
-.ax-command span,.ax-command svg:last-child { margin-left:auto; }
+.ax-command span,.ax-command svg:last-child:not(:first-child) { margin-left:auto; }
+.ax-art-tree .ax-command > div:not(:first-child) { padding-left:9cqw; }
+.ax-art-drawer { background:linear-gradient(#21284473,#21284473),repeating-linear-gradient(white 0 5cqw,#e2e7f1 5cqw 7cqw,white 7cqw 10cqw); }
+.ax-drawer-sample { margin-left:auto; display:grid; align-content:center; gap:2.5cqw; background:white; padding:4cqw; width:54%; height:100%; box-shadow:-2cqw 0 4cqw #151c3d33; font-size:3.4cqw; }
+.ax-drawer-sample div { display:flex; align-items:center; justify-content:space-between; }
+.ax-drawer-sample span { color:#62687c; font-size:3cqw; margin-top:1.5cqw; }
+.ax-drawer-sample div:last-of-type,.ax-drawer-sample strong { border:.3cqw solid #dee3f1; border-radius:1.6cqw; padding:1.8cqw 2.3cqw; }
+.ax-drawer-sample strong { text-align:center; color:white; background:#594cda; margin-top:2cqw; }
 .ax-art-command { background:linear-gradient(120deg,#acbcff,#ecb8e7); }
 .ax-art-switch { background:#c7f1e1; }
 .ax-switch {display:flex; align-items:center; width:30cqw; height:16cqw; padding:1.7cqw; border-radius:9cqw; background:#1db87d;box-shadow:0 2cqw 3cqw #13534d22; }

@@ -59,6 +59,7 @@ export function Detail({ entry, all, browse, show, edit, close, onDelete, saved,
     <div className="ax-columns">
       <section className="ax-showcase">
         <Preview entry={entry} interactive enlarge={() => setZoom(true)} />
+        {entry.id.startsWith('block:') && !entry.poster && <p className="ax-note">根据区块描述绘制的示意图。打开演示可查看示例实现。</p>}
         {zoom && <Modal title="查看原图" className="ax-lightbox" onClose={() => setZoom(false)}>
           <img alt={entry.title} src={entry.image} />
         </Modal>}

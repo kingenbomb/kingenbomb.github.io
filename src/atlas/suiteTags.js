@@ -1,0 +1,38 @@
+// Search terms describe what the preview shows. The parent group stays searchable separately.
+export const suiteTags = {
+  box: '容器 内间距', center: '居中对齐 定位', divider: '分隔线 分组', frame: '页面框架 侧栏',
+  grid: '栅格 响应式', stack: '间距 对齐', button: '主按钮 操作', 'icon-button': '工具栏 图标',
+  'button-group': '成组操作 对齐', loader: '加载 旋转', message: '行内提示 成功', notification: '通知 提醒',
+  'progress-circle': '环形进度 百分比', heading: '标题层级 字号', highlight: '搜索命中 关键词',
+  kbd: '快捷键 按键', text: '排版 字重', 'modal-integrations': '对话框 弹窗管理',
+  popover: '气泡卡片 浮层', whisper: '悬停 触发器',
+  affix: '吸顶 滚动固定', dropdown: '下拉 选项列表', link: '跳转 超链接', menu: '命令 快捷键',
+  nav: '横向导航 选中态', navbar: '顶部导航 站点入口', sidenav: '侧边栏 层级导航',
+  steps: '分步流程 向导', pagination: '翻页 页码',
+  avatar: '用户头像 头像组', icon: '图标 矢量', image: '图片 圆角',
+  form: '信息录入 提交', 'form-validation': '输入校验 错误提示', 'form-formik': 'Formik 表单状态',
+  'form-react-hook-form': 'ReactHookForm 提交', 'form-resolvers': '规则校验 Schema', schema: '数据类型 约束',
+  'auto-complete': '联想输入 补全', 'cascade-tree': '多级选择 联动', 'check-tree': '树形 多选',
+  input: '文本输入 单行', 'inline-edit': '就地编辑 确认', 'multi-cascade-tree': '级联 多选',
+  'number-input': '步进器 增减', radio: '单选 互斥', rate: '星级 评分', 'password-input': '密码 显隐',
+  'pin-input': '验证码 逐位输入', 'tag-input': '多值输入 标签', textarea: '多行输入 字数限制',
+  cascader: '级联 选择路径', 'check-picker': '多选 复选框', 'check-tree-picker': '树形多选 下拉',
+  'input-picker': '可输入 筛选', 'multi-cascader': '级联多选 多级菜单', 'select-picker': '单选 下拉',
+  'tag-picker': '标签 多选', 'tree-picker': '目录 树形单选',
+  calendar: '月历 日程', 'date-input': '日期 键盘输入', 'date-picker': '日期 日历',
+  'date-range-input': '起止日期 输入', 'date-range-picker': '日期区间 日历',
+  'time-picker': '时间 时分秒', 'time-range-picker': '起止时间 时段',
+  table: '表头 行列', 'table-virtualized': '虚拟滚动 大数据', 'table-tree': '层级 展开',
+  'table-affix': '冻结表头 滚动', 'table-editable': '单元格 编辑', 'table-filterable': '筛选 条件查询',
+  carousel: '轮播 图片切换', list: '列表 行项目', stat: '指标 趋势', tag: '标签 分类',
+  timeline: '时间线 事件', panel: '面板 内容分组', 'visually-hidden': '无障碍 读屏',
+  animation: '渐变过渡 位移', 'custom-provider': '主题 国际化', 'dom-helper': '元素 样式操作',
+  'use-breakpoint-value': '断点 自适应', 'use-dialog': '确认弹窗 对话框', 'use-media-query': '媒体查询 响应式',
+  'use-toaster': '消息队列 通知', 'effects-forms': '登录 分步表单', 'effects-data': '分页表格 列表操作',
+  'effects-feedback': '操作确认 消息', 'effects-interaction': '命令面板 快捷操作',
+};
+
+export const suiteTitles = {
+  'modal-integrations': '对话框集成', 'form-formik': 'Formik 表单', 'form-react-hook-form': 'React Hook Form 表单',
+  'use-breakpoint-value': '响应式断点', 'use-dialog': '对话框调用', 'use-media-query': '媒体查询', 'use-toaster': '消息通知调用',
+};

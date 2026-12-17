@@ -1,4 +1,5 @@
 import { Component, useEffect, useMemo, useState } from 'react';
+import { BlockPreview, hasBlockPreview } from '../../atlas/BlockPreview.jsx';
 import { PATTERNS, PATTERN_META, configOf, loadPatternSource } from './patterns/index.js';
 
 class PatternBoundary extends Component {
@@ -46,6 +47,7 @@ export default function PatternPreview({ spec, name, description, capture, slug,
   const [source, setSource] = useState('');
   const [copied, setCopied] = useState('');
   const reduced = useReducedMotion();
+  const illustrated = !capture && hasBlockPreview(slug);
 
   const Pattern = PATTERNS[spec.pattern] || PATTERNS.dotField;
   const [metaTitle, metaDesc] = PATTERN_META[spec.pattern] || ['Pattern', ''];
@@ -114,7 +116,7 @@ export default function PatternPreview({ spec, name, description, capture, slug,
               className="absolute inset-0 h-full w-full object-cover"
               loading="eager"
             />
-          ) : (
+          ) : illustrated ? <BlockPreview slug={slug} /> : (
             <div className="grid h-full place-items-center p-6 text-center text-xs text-muted-foreground">
               No official capture was published for this {unit}.
             </div>
@@ -145,7 +147,7 @@ export default function PatternPreview({ spec, name, description, capture, slug,
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {item.label}
+              {illustrated && item.id === 'capture' ? 'Illustration' : item.label}
             </button>
           ))}
         </div>
@@ -169,7 +171,7 @@ export default function PatternPreview({ spec, name, description, capture, slug,
           </div>
         ) : (
           <span className="ml-auto text-[11px] text-muted-foreground">
-            {tab === 'live' ? `${metaTitle} · ${spec.pattern}` : 'Published by the original site'}
+            {tab === 'live' ? `${metaTitle} · ${spec.pattern}` : illustrated ? 'Layout illustration' : 'Published by the original site'}
           </span>
         )}
       </div>
@@ -177,14 +179,18 @@ export default function PatternPreview({ spec, name, description, capture, slug,
       <figcaption className="px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
         {tab === 'live' ? (
           <>
-            {spec.kind === 'layout'
+            {illustrated
+              ? 'This live example uses a local layout. The Illustration tab shows a sketch based on the block description.'
+              : spec.kind === 'layout'
               ? 'My own layout, rebuilt from the official capture — the paid source is not reproduced.'
               : 'My own implementation, written from the official capture — the paid source is not reproduced.'}
             {metaDesc ? ` ${metaDesc}` : ''}
             {reduced ? ' Animations keep running; this browser reports prefers-reduced-motion.' : ''}
           </>
         ) : tab === 'capture' ? (
-          <>Official 16:9 dark capture of the live component, as published on the catalogue.</>
+          illustrated
+            ? 'This sketch is based on the block description. The live example may differ.'
+            : 'Official 16:9 dark capture of the live component, as published on the catalogue.'
         ) : (
           <>
             Source of <code className="font-mono">{spec.pattern}.jsx</code> (
