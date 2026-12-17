@@ -17,6 +17,13 @@ function write(list) {
   window.dispatchEvent(new CustomEvent('rbp:saved'));
 }
 
+export function mergeSaved(entries) {
+  const existing = read();
+  const slugs = new Set(existing.map(item => item.slug));
+  const additions = entries.filter(item => !slugs.has(item.slug));
+  if (additions.length) write([...existing, ...additions]);
+}
+
 export function useSaved() {
   const [items, setItems] = useState(read);
 

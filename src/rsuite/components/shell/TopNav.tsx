@@ -1,6 +1,7 @@
 import React from 'react';
+import AtlasLink from '../../../atlas/AtlasLink.jsx';
 
-const TopNav = ({ activeId }: { activeId?: string }) => {
+const TopNav = ({ activeId, menu, toggle }: { activeId?: string; menu: boolean; toggle: () => void }) => {
   const isHome = !activeId;
   const isEffects = Boolean(activeId && activeId.startsWith('effects-'));
 
@@ -18,6 +19,7 @@ const TopNav = ({ activeId }: { activeId?: string }) => {
           </span>
           <span className="text-[15px] font-semibold tracking-tight text-[#1c1f23]">React Suite Clone</span>
         </a>
+        <button type="button" className="suite-menu" onClick={toggle} aria-expanded={menu}>{menu ? '收起目录' : '组件目录'}</button>
         <nav className="ml-4 flex items-center gap-1">
           <a href="#/rsuite" className={link(isHome)}>
             首页
@@ -37,13 +39,8 @@ const TopNav = ({ activeId }: { activeId?: string }) => {
             GitHub ↗
           </a>
           <span className="mx-1 h-4 w-px bg-gray-200" />
-          <a
-            href="#/"
-            className="rounded-md p-2 text-sm font-medium text-blue-600 transition-colors hover:text-blue-700"
-          >
-            React Bits 动画
-          </a>
         </nav>
+        <AtlasLink id={activeId ? 'suite:' + activeId : undefined} className="rounded-md p-2 text-sm font-medium text-blue-600 hover:text-blue-700" />
         <div className="ml-auto flex items-center gap-3">
           <a
             href="#/rsuite/components/button"

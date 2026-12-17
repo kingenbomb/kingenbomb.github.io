@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ProLogo from './ProLogo.jsx';
+import AtlasLink from '../atlas/AtlasLink.jsx';
 
 export const PRO_SECTIONS = [
   { key: 'components', label: 'Components', to: '/pro/docs/components' },
@@ -14,6 +15,9 @@ export default function ProNav({ counts }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
   const navigate = useNavigate();
+  const route = useLocation().pathname.split('/');
+  const group = { components: 'pro', templates: 'template', blocks: 'block', 'app-ui': 'app' }[route[3]];
+  const slug = route[route[3] === 'blocks' || route[3] === 'app-ui' ? 5 : 4];
 
   useEffect(() => {
     if (!open) return undefined;
@@ -125,6 +129,7 @@ export default function ProNav({ counts }) {
           </div>
 
           <div className="flex flex-1 basis-0 items-center justify-end gap-2">
+            <AtlasLink id={slug && group ? group + ':' + slug : undefined} className="whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground" />
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event('rbp:search'))}

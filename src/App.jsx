@@ -1,72 +1,13 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { allComponents, categories } from './registry';
+import AtlasLink from './atlas/AtlasLink.jsx';
 import CategoryBrowse from './pages/CategoryBrowse.jsx';
 
 const RsuiteSection = lazy(() => import('./rsuite/RsuiteSection.jsx'));
 const ProApp = lazy(() => import('./pro/ProApp.jsx'));
 
-function Home() {
-  const total = categories.reduce((sum, category) => sum + category.items.length, 0);
-  return (
-    <div className="content-inner">
-      <header className="page-header">
-        <p className="page-kicker">React Bits Clone</p>
-        <h1>Component Playground</h1>
-        <p className="page-lead">
-          {total} components ported so far — real component sources, live customization panels and usage code for
-          every one. More categories land in later batches.
-        </p>
-      </header>
-      {categories.map(category => (
-        <section key={category.slug} className="home-section">
-          <h2 className="home-section-title">
-            {category.name}
-            <span>{category.items.length}</span>
-          </h2>
-          <div className="home-grid">
-            {category.items.map(entry => (
-              <Link key={entry.slug} to={`/${category.slug}/${entry.slug}`} className="home-card">
-                <span className="home-card-name">{entry.name}</span>
-                <span className="home-card-cat">{category.name}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
-      <section className="home-section">
-        <h2 className="home-section-title">
-          Catalog pages
-          <span>{categories.length + 1}</span>
-        </h2>
-        <div className="home-grid">
-          {categories.map(category => (
-            <Link key={`page-${category.slug}`} to={`/c/${category.slug}`} className="home-card">
-              <span className="home-card-name">{category.name}</span>
-              <span className="home-card-cat">{category.items.length} components · browse</span>
-            </Link>
-          ))}
-          <Link to="/pro/docs/components" className="home-card">
-            <span className="home-card-name">React Bits Pro</span>
-            <span className="home-card-cat">230 components · 22 blocks · 38 app ui · 15 templates · 20 agent skills</span>
-          </Link>
-        </div>
-      </section>
-      <section className="home-section">
-        <h2 className="home-section-title">
-          React Suite UI
-          <span>1</span>
-        </h2>
-        <div className="home-grid">
-          <Link to="/rsuite" className="home-card">
-            <span className="home-card-name">React Suite Gallery</span>
-            <span className="home-card-cat">107 pages · 825 demos</span>
-          </Link>
-        </div>
-      </section>
-    </div>
-  );
-}
+const Atlas = lazy(() => import('./atlas/Atlas.jsx'));
 
 function NotFound() {
   return (
@@ -93,6 +34,7 @@ function ComponentPage() {
       <header className="page-header page-header--component">
         <p className="page-kicker">{category.name}</p>
         <h1>{entry.name}</h1>
+        <AtlasLink id={'bits:' + entry.slug} />
       </header>
       <Suspense fallback={<div className="page-loading">Loading {entry.name}…</div>}>
         <Demo />
@@ -104,6 +46,14 @@ function ComponentPage() {
 export default function App() {
   const total = allComponents.length;
   const location = useLocation();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    setOpen(false);
+    if (location.pathname !== '/') window.scrollTo(0, 0);
+  }, [location.pathname]);
+  if (location.pathname === '/') {
+    return <Suspense fallback={<div className="page-loading">正在加载灵感图鉴…</div>}><Atlas /></Suspense>;
+  }
   if (location.pathname === '/rsuite' || location.pathname.startsWith('/rsuite/')) {
     return (
       <Suspense fallback={<div className="page-loading">Loading React Suite…</div>}>
@@ -120,11 +70,13 @@ export default function App() {
   }
   return (
     <div className="site">
-      <aside className="sidebar">
+      <aside className="sidebar" data-menu={open}>
         <Link to="/" className="sidebar-brand">
-          reactbits
-          <span>*</span>
+          ← 灵感图鉴
         </Link>
+        <button className="bits-menu" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+          {open ? '收起目录' : '组件目录'}
+        </button>
         <div className="sidebar-scroll">
           <div className="sidebar-group">
             <p className="sidebar-heading">
@@ -194,7 +146,6 @@ export default function App() {
       </aside>
       <main className="content">
         <Routes>
-          <Route path="/" element={<Home />} />
           <Route path="/c/:category" element={<CategoryBrowse />} />
           <Route path="/:categorySlug/:slug" element={<ComponentPage />} />
           <Route path="*" element={<NotFound />} />

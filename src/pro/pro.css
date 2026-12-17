@@ -123,3 +123,15 @@
     transform: none;
   }
 }
+
+.pro-app a.gradient-button { color:#0a0a0a; }
+@media (max-width: 1100px) {
+  .pro-app > nav > div > div { flex-wrap:wrap; }
+  .pro-app > nav [aria-label="React Bits Pro"] > span { display:none; }
+  .pro-app > nav [aria-label="React Bits Pro"] > svg { max-width:110px; }
+}
+@media (max-width: 520px) {
+  .pro-app > nav > div > div > div { flex-basis:auto; }
+  .pro-app > nav [aria-label="React Bits Pro"] > svg { max-width:88px; }
+  .pro-app > nav a.gradient-button { font-size:12px; padding:0 9px; height:34px; }
+}

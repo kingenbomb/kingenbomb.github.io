@@ -53,3 +53,19 @@ pre.demo-code {
   max-height: 420px;
   overflow: auto;
 }
+
+.suite-menu { display:none; }
+@media (max-width: 960px) {
+  .suite-shell > header > div { padding:0 16px; justify-content:space-between; gap:6px; white-space:nowrap; }
+  .suite-shell > header nav,.suite-shell > header .ml-auto { display:none; }
+  .suite-shell .suite-menu { display:block; color:#353849; font-size:14px; padding:7px; }
+  .suite-shell > aside { width:100%; }
+  .suite-shell[data-menu=false] > aside { display:none; }
+  .suite-shell .suite-body { margin-left:0; }
+  .suite-body > main { padding:24px 16px; overflow-wrap:anywhere; }
+  .suite-body > main h1 { font-size:26px; }
+  .suite-body .demo-stage > div { padding:14px; }
+}
+@media(max-width:540px) {
+  .suite-shell > header a:first-child span + span {display:none;}
+}
